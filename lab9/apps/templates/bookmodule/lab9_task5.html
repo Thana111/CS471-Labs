@@ -1,0 +1,9 @@
+{% extends "layouts/base.html" %}
+{% block title %}Task 5 - Highly Rated Books per Publisher{% endblock title %}
+{% block content %}
+<h1>Publishers with Count of Highly Rated Books (rating &ge; 4)</h1>
+{% for pub in publishers %}
+    Publisher: {{ pub.name }}, High-Rated Books: {{ pub.high_rated_count }}, Quantity: {{ pub.high_rated_quantity }}
+    <hr>
+{% endfor %}
+{% endblock content %}

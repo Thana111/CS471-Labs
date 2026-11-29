@@ -1,0 +1,9 @@
+{% extends "layouts/base.html" %}
+{% block title %}Task 2 - Publisher Stock{% endblock title %}
+{% block content %}
+<h1>Publishers with Total Book Stock</h1>
+{% for pub in publishers %}
+    Publisher: {{ pub.name }}, Total Stock: {{ pub.total_stock }}
+    <hr>
+{% endfor %}
+{% endblock content %}
