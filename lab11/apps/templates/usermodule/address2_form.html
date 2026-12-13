@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ mode }} Address{% endblock title %}
+{% block content %}
+<h1>{{ mode }} Address</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<p><a href="{% url 'users.address2_list' %}">Back to Addresses</a></p>
+{% endblock content %}

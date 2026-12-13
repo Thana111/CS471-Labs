@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ mode }} Photo{% endblock title %}
+{% block content %}
+<h1>{{ mode }} Photo</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<p><a href="{% url 'users.photo_list' %}">Back to Photos</a></p>
+{% endblock content %}

@@ -1,0 +1,9 @@
+{% extends "layouts/base.html" %}
+{% block title %}Task 4 - Price Stats per Publisher{% endblock title %}
+{% block content %}
+<h1>Average, Min, and Max Price per Publisher</h1>
+{% for pub in publishers %}
+    Publisher: {{ pub.name }}, Average: {{ pub.avg_price }}, Min: {{ pub.min_price }}, Max: {{ pub.max_price }}
+    <hr>
+{% endfor %}
+{% endblock content %}

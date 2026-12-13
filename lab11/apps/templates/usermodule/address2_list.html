@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %}Addresses (M2M){% endblock title %}
+{% block content %}
+<h1>Addresses (Many-to-Many)</h1>
+<p><a href="{% url 'users.address2_add' %}">Add New Address</a></p>
+{% for a in addresses %}
+    {{ a.city }}
+    <hr>
+{% endfor %}
+{% endblock content %}
