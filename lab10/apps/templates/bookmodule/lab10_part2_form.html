@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ mode }} Book (Part 2){% endblock title %}
+{% block content %}
+<h1>{{ mode }} Book (Django form, with validation)</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<p><a href="{% url 'books.lab9_part2_listbooks' %}">Back to Books</a></p>
+{% endblock content %}

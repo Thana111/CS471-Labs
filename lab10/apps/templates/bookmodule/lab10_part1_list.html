@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+{% block title %}Books (Part 1 - No Forms){% endblock title %}
+{% block content %}
+<h1>Books (Part 1 &mdash; without Django forms)</h1>
+<p><a href="{% url 'books.lab9_part1_addbook' %}">Add New Book</a></p>
+{% for b in books %}
+    {{ b.title }} &mdash; {{ b.author }} &mdash; ${{ b.price }} &mdash; Edition {{ b.edition }}
+    &nbsp;<a href="{% url 'books.lab9_part1_editbook' b.id %}">Edit</a>
+    &nbsp;<a href="{% url 'books.lab9_part1_deletebook' b.id %}">Delete</a>
+    <hr>
+{% endfor %}
+{% endblock content %}
