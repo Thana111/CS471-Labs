@@ -1,0 +1,9 @@
+{% extends "layouts/base.html" %}
+{% block title %}Task 3 - Oldest Book per Publisher{% endblock title %}
+{% block content %}
+<h1>Oldest Book Managed by Each Publisher</h1>
+{% for pub in publishers %}
+    Publisher: {{ pub.name }}, Oldest Book Date: {{ pub.oldest_book_date }}
+    <hr>
+{% endfor %}
+{% endblock content %}

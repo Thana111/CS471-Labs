@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% block title %}Students{% endblock title %}
+{% block content %}
+<h1>Students</h1>
+<p>
+    <a href="{% url 'users.student_add' %}">Add New Student</a> &nbsp;|&nbsp;
+    <a href="{% url 'users.address_list' %}">Manage Addresses</a>
+</p>
+{% for s in students %}
+    {{ s.name }}, Age: {{ s.age }}, Address: {{ s.address.city }}
+    &nbsp;<a href="{% url 'users.student_edit' s.id %}">Edit</a>
+    &nbsp;<a href="{% url 'users.student_delete' s.id %}">Delete</a>
+    <hr>
+{% endfor %}
+{% endblock content %}

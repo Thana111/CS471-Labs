@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block title %}Photos{% endblock title %}
+{% block content %}
+<h1>Photos</h1>
+<p><a href="{% url 'users.photo_add' %}">Add New Photo</a></p>
+{% for p in photos %}
+    <p>{{ p.title }}</p>
+    <img src="{{ p.image.url }}" style="max-width:300px;"><br>
+    <a href="{% url 'users.photo_edit' p.id %}">Edit</a>
+    &nbsp;<a href="{% url 'users.photo_delete' p.id %}">Delete</a>
+    <hr>
+{% endfor %}
+{% endblock content %}

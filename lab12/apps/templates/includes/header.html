@@ -1,0 +1,14 @@
+<div class="topnav">
+<a href="{% url "books.index" %}">Home</a>
+<a href="{% url "books.list_books" %}">List Books</a>
+<a href="{% url "books.aboutus" %}">About</a>
+<a href="{% url "users.student_list" %}">Students</a>
+<a href="{% url "users.photo_list" %}">Photos</a>
+{% if user.is_authenticated %}
+    <span>Hello, {{ user.username }}</span>
+    <a href="{% url "users.logout" %}">Logout</a>
+{% else %}
+    <a href="{% url "users.login" %}">Login</a>
+    <a href="{% url "users.register" %}">Register</a>
+{% endif %}
+</div>

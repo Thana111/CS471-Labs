@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ mode }} Student{% endblock title %}
+{% block content %}
+<h1>{{ mode }} Student</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<p><a href="{% url 'users.student_list' %}">Back to Students</a></p>
+{% endblock content %}
